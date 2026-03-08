@@ -26,6 +26,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         {children}
       </main>
+      <footer className="border-t border-border bg-white/50 backdrop-blur-md mt-12 py-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm text-slate-500">
+            Made by <span className="font-semibold text-slate-700">.404ron</span> on Discord
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
