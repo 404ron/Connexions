@@ -29,7 +29,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border bg-white/50 backdrop-blur-md mt-12 py-6">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm text-slate-500">
-            Made by <span className="font-semibold text-slate-700">.404ron</span> on Discord
+            Made by <a href="https://github.com/404ron/Connexions" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-700 hover:text-primary transition-colors underline decoration-dotted underline-offset-4">.404ron</a> on Discord
           </p>
         </div>
       </footer>

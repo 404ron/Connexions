@@ -83,15 +83,34 @@ export default function PlayGame() {
         });
       }
     } else {
+      // Check for "One away"
+      // A guess is "One away" if it matches 3 out of 4 words in any unsolved category
+      // Or more generally, if (categoryWords.length - 1) words match
+      const isOneAway = game!.data.categories.some((cat, idx) => {
+        if (solvedCategories.includes(idx)) return false;
+        const catWordsLower = cat.words.map((w) => w.toLowerCase().trim());
+        const matches = selectedWordsLower.filter(w => catWordsLower.includes(w)).length;
+        // Only trigger if exactly one word is wrong AND the total counts are similar
+        return matches === catWordsLower.length - 1 && selectedWordsLower.length === catWordsLower.length;
+      });
+
       // Mistake
       setMistakes((m) => m + 1);
       setShake(true);
       setTimeout(() => setShake(false), 500);
-      toast({
-        title: "Not quite!",
-        description: "That's not a correct connection.",
-        variant: "destructive",
-      });
+      
+      if (isOneAway) {
+        toast({
+          title: "One away!",
+          description: "You're so close! Only one word is incorrect.",
+        });
+      } else {
+        toast({
+          title: "Not quite!",
+          description: "That's not a correct connection.",
+          variant: "destructive",
+        });
+      }
     }
   };
 

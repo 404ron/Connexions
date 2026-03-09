@@ -45,6 +45,17 @@
     font-family: var(--font-body);
   }
 
+  /* Remove Replit Watermark */
+  iframe[src*="replit.com"], 
+  #replit-watermark, 
+  .replit-watermark,
+  [data-replit-watermark],
+  replit-auth-modal {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     @apply tracking-tight;
