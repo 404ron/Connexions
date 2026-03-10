@@ -1,0 +1,7 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K12:15:04 AM [express] serving on port 5000
+12:15:06 AM [express] GET /api/games 304 in 3ms :: [{"id":1,"title":"Sample Connection Game","data":{"categories":[{"color":"#facc15","title":"COLORS","words":["RED","BLUE","GREEN","YELLOW"]},{"color":"#4ade80","title":"FRUITS","words":["APPLE","BANANA","ORANGE","PEAR","GRAPE"]},{"color":"#60a5fa","title":"ANIMALS","words":["DOG","CAT","LION","TIGER","BEAR","ELEPHANT"]},{"color":"#f87171","title":"VEHICLES","words":["CAR","TRUCK","BUS","BIKE"]}]},"createdAt":"2026-03-08T03:28:29.854Z"}]
+12:15:12 AM [express] GET /api/games 200 in 2ms :: [{"id":1,"title":"Sample Connection Game","data":{"categories":[{"color":"#facc15","title":"COLORS","words":["RED","BLUE","GREEN","YELLOW"]},{"color":"#4ade80","title":"FRUITS","words":["APPLE","BANANA","ORANGE","PEAR","GRAPE"]},{"color":"#60a5fa","title":"ANIMALS","words":["DOG","CAT","LION","TIGER","BEAR","ELEPHANT"]},{"color":"#f87171","title":"VEHICLES","words":["CAR","TRUCK","BUS","BIKE"]}]},"createdAt":"2026-03-08T03:28:29.854Z"}]
