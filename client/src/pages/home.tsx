@@ -66,9 +66,12 @@ export default function Home() {
                   <Card className="h-full cursor-pointer overflow-hidden border border-border/50 bg-white hover:border-primary/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
                     <CardContent className="p-6 h-full flex flex-col">
                       <div className="flex-1">
-                        <h3 className="font-display font-bold text-2xl mb-2 text-slate-900 group-hover:text-primary transition-colors line-clamp-2">
+                        <h3 className="font-display font-bold text-2xl mb-1 text-slate-900 group-hover:text-primary transition-colors line-clamp-2">
                           {game.title}
                         </h3>
+                        {game.data.author && (
+                          <p className="text-slate-600 font-bold text-sm mb-2 italic">by {game.data.author}</p>
+                        )}
                         <p className="text-slate-500 font-medium text-sm">
                           {game.data.categories.length} Categories
                         </p>

@@ -140,6 +140,9 @@ export default function PlayGame() {
     <div className="max-w-4xl mx-auto flex flex-col min-h-[calc(100vh-8rem)]">
       <div className="text-center mb-8 md:mb-12">
         <h1 className="text-3xl md:text-4xl font-display font-black text-slate-900 mb-2">{game.title}</h1>
+        {game.data.author && (
+          <p className="text-slate-600 font-bold mb-2">By {game.data.author}</p>
+        )}
         <p className="text-slate-500 font-medium">Create groups of exactly matching items.</p>
       </div>
 

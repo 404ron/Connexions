@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, jsonb, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -9,7 +9,8 @@ export const categorySchema = z.object({
 });
 
 export const gameDataSchema = z.object({
-  categories: z.array(categorySchema).min(1, "At least 1 category required")
+  categories: z.array(categorySchema).min(1, "At least 1 category required"),
+  author: z.string().optional(),
 });
 
 export const games = pgTable("games", {

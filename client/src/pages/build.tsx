@@ -26,6 +26,7 @@ const categoryFormSchema = z.object({
 
 const formSchema = z.object({
   title: z.string().min(1, "Game title is required"),
+  author: z.string().optional(),
   categories: z.array(categoryFormSchema).min(1, "At least 1 category required")
 });
 
@@ -40,6 +41,7 @@ export default function BuildGame() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",
+      author: "",
       categories: [
         { title: "", color: PRESET_COLORS[0], words: [{ value: "" }, { value: "" }, { value: "" }, { value: "" }] },
         { title: "", color: PRESET_COLORS[1], words: [{ value: "" }, { value: "" }, { value: "" }, { value: "" }] },
@@ -58,6 +60,7 @@ export default function BuildGame() {
     const payload = {
       title: values.title.trim(),
       data: {
+        author: values.author?.trim(),
         categories: values.categories.map(c => ({
           title: c.title.trim(),
           color: c.color,
@@ -83,7 +86,7 @@ export default function BuildGame() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
-          <div className="bg-white p-6 md:p-8 rounded-3xl border border-border shadow-sm">
+          <div className="bg-white p-6 md:p-8 rounded-3xl border border-border shadow-sm space-y-6">
             <FormField
               control={form.control}
               name="title"
@@ -92,6 +95,19 @@ export default function BuildGame() {
                   <FormLabel className="text-base font-bold">Game Title</FormLabel>
                   <FormControl>
                     <Input placeholder="E.g. Sunday Morning Puzzle" className="text-lg py-6" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="author"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-base font-bold">Author (Optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="E.g. 404ron" className="text-base py-5" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
